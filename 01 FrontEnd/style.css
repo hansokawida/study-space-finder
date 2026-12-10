@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Study Space Finder — Mobile-First Stylesheet (Phase 1: Fundamental)
+   ========================================================================== */
+
+:root {
+  --app-bg: #eef2f7;
+  --surface-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --primary-accent: #2563eb;
+  --primary-soft: #eff6ff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-subtle: #e2e8f0;
+  --free-bg: #ecfdf5;
+  --free-text: #047857;
+  --paid-bg: #f1f5f9;
+  --paid-text: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--app-bg);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile-First App Container
+   Penuh 100% di layar HP, dan terpusat rapi (~480px) seperti aplikasi mobile di desktop */
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--surface-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 576px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .app-shell {
+    min-height: calc(100vh - 40px);
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    overflow: hidden;
+  }
+}
+
+/* Sticky Top Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.total-badge {
+  background-color: var(--primary-soft);
+  color: var(--primary-accent);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+}
+
+/* Main Content Area */
+.app-content {
+  flex: 1;
+  padding: 16px;
+}
+
+/* Kartu Tempat Belajar */
+.space-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.space-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.space-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+/* Badge Kategori Tipe Tempat */
+.type-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.type-perpustakaan {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.type-kafe {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.type-ruang-terbuka {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.type-coworking {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.type-ruang-kampus {
+  background-color: #fce7f3;
+  color: #9d174d;
+}
+
+/* Badge Biaya */
+.cost-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.32rem 0.7rem;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.cost-free {
+  background-color: var(--free-bg);
+  color: var(--free-text);
+}
+
+.cost-paid {
+  background-color: var(--paid-bg);
+  color: var(--paid-text);
+}
+
+/* Meta Info (Suasana, Kapasitas, Mode Belajar) */
+.space-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta-item i {
+  font-size: 0.92rem;
+  color: var(--primary-accent);
+}
+
+/* Status Fasilitas (Wi-Fi & Stopkontak) */
+.facility-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.facility-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+}
+
+.facility-available {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.facility-unavailable {
+  background-color: #f8fafc;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+}
+
+/* Footer */
+.app-footer {
+  padding: 14px 16px 18px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: #ffffff;
+}
