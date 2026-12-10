@@ -1,8 +1,10 @@
 /**
  * Study Space Finder — Logika Utama
  * Bertanggung jawab merender daftar tempat belajar, pencarian real-time,
- * filter multi-kriteria, tampilan empty state, dan modal detail tempat.
+ * filter multi-kriteria, ringkasan hero, empty state, dan modal detail tempat.
  */
+
+const HERO_RING_CIRCUMFERENCE = 2 * Math.PI * 26;
 
 /**
  * Memformat biaya (cost_idr) menjadi teks Rupiah atau "Gratis".
@@ -23,15 +25,15 @@ function formatCost(costIdr) {
  */
 function formatNoise(noise) {
   const noiseLabels = {
-    tenang: "Suasana Tenang",
-    sedang: "Suasana Sedang",
-    ramai: "Suasana Ramai"
+    tenang: "Tenang",
+    sedang: "Sedang",
+    ramai: "Ramai"
   };
   return noiseLabels[noise] || noise;
 }
 
 /**
- * Menentukan class CSS warna badge berdasarkan kategori tipe tempat.
+ * Menentukan class CSS warna badge pastel berdasarkan kategori tipe tempat.
  * @param {string} type - Tipe tempat belajar.
  * @returns {string} Nama class CSS untuk badge kategori.
  */
@@ -47,66 +49,99 @@ function getTypeBadgeClass(type) {
 }
 
 /**
- * Menyusun markup HTML kartu untuk satu objek tempat belajar.
+ * Menyusun markup HTML kartu minimalis untuk satu objek tempat belajar.
  * @param {Object} space - Satu objek data dari array studySpaces.
- * @returns {string} String HTML kartu Bootstrap.
+ * @returns {string} String HTML kartu tempat belajar.
  */
 function createSpaceCard(space) {
   const costText = formatCost(space.cost_idr);
-  const costClass = space.cost_idr === 0 ? "cost-free" : "cost-paid";
+  const priceClass = space.cost_idr === 0 ? "price-value-free" : "";
   const typeClass = getTypeBadgeClass(space.type);
   const noiseText = formatNoise(space.noise);
+
   const studyModeText = space.group_friendly ? "Bisa Kelompok" : "Belajar Mandiri";
   const studyModeIcon = space.group_friendly ? "bi-people-fill" : "bi-person-fill";
 
-  const wifiClass = space.wifi ? "facility-available" : "facility-unavailable";
   const wifiIcon = space.wifi ? "bi-wifi" : "bi-wifi-off";
-  const wifiText = space.wifi ? "Wi-Fi Tersedia" : "Tanpa Wi-Fi";
+  const wifiText = space.wifi ? "Tersedia" : "Tidak Ada";
+  const wifiIconClass = space.wifi ? "" : "metric-icon-muted";
+  const wifiValueClass = space.wifi ? "" : "metric-value-muted";
 
-  const outletClass = space.power_outlet ? "facility-available" : "facility-unavailable";
   const outletIcon = space.power_outlet ? "bi-plug-fill" : "bi-plug";
-  const outletText = space.power_outlet ? "Ada Stopkontak" : "Tanpa Stopkontak";
+  const outletText = space.power_outlet ? "Tersedia" : "Tidak Ada";
+  const outletIconClass = space.power_outlet ? "" : "metric-icon-muted";
+  const outletValueClass = space.power_outlet ? "" : "metric-value-muted";
 
   return `
-    <article class="card space-card border-0">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div>
-          <span class="type-badge ${typeClass} mb-2">${space.type}</span>
-          <h2 class="space-name mb-0">${space.name}</h2>
-        </div>
-        <span class="cost-badge ${costClass}">${costText}</span>
+    <article class="card space-card">
+      <!-- Baris Atas: Nama Tempat & Badge Kategori Pastel -->
+      <div class="space-card-top">
+        <h2 class="space-name mb-0">${space.name}</h2>
+        <span class="type-badge ${typeClass}">${space.type}</span>
       </div>
 
-      <div class="space-meta">
-        <span class="meta-item">
-          <i class="bi bi-volume-down-fill" aria-hidden="true"></i>
-          ${noiseText}
-        </span>
-        <span class="meta-item">
-          <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
-          Kapasitas maks. ${space.capacity} orang
-        </span>
-        <span class="meta-item">
+      <!-- Baris Tengah: Mini-Metric 2x2 dengan Ikon Bulat Pastel -->
+      <div class="metric-grid">
+        <div class="metric-tile">
+          <span class="metric-icon-circle" aria-hidden="true">
+            <i class="bi bi-volume-down-fill"></i>
+          </span>
+          <div class="metric-text">
+            <span class="metric-label">Suasana</span>
+            <span class="metric-value">${noiseText}</span>
+          </div>
+        </div>
+
+        <div class="metric-tile">
+          <span class="metric-icon-circle" aria-hidden="true">
+            <i class="bi bi-person-lines-fill"></i>
+          </span>
+          <div class="metric-text">
+            <span class="metric-label">Kapasitas</span>
+            <span class="metric-value">Maks. ${space.capacity} org</span>
+          </div>
+        </div>
+
+        <div class="metric-tile">
+          <span class="metric-icon-circle ${wifiIconClass}" aria-hidden="true">
+            <i class="bi ${wifiIcon}"></i>
+          </span>
+          <div class="metric-text">
+            <span class="metric-label">Wi-Fi</span>
+            <span class="metric-value ${wifiValueClass}">${wifiText}</span>
+          </div>
+        </div>
+
+        <div class="metric-tile">
+          <span class="metric-icon-circle ${outletIconClass}" aria-hidden="true">
+            <i class="bi ${outletIcon}"></i>
+          </span>
+          <div class="metric-text">
+            <span class="metric-label">Stopkontak</span>
+            <span class="metric-value ${outletValueClass}">${outletText}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Belajar -->
+      <div class="mode-tag-row">
+        <span class="mode-pill">
           <i class="bi ${studyModeIcon}" aria-hidden="true"></i>
           ${studyModeText}
         </span>
       </div>
 
-      <div class="facility-list">
-        <span class="facility-pill ${wifiClass}">
-          <i class="bi ${wifiIcon}" aria-hidden="true"></i>
-          ${wifiText}
-        </span>
-        <span class="facility-pill ${outletClass}">
-          <i class="bi ${outletIcon}" aria-hidden="true"></i>
-          ${outletText}
-        </span>
+      <!-- Baris Bawah: Biaya & Tombol Pill Lihat Detail -->
+      <div class="space-card-footer">
+        <div class="price-block">
+          <span class="price-caption">Estimasi Biaya</span>
+          <span class="price-value ${priceClass}">${costText}</span>
+        </div>
+        <button type="button" class="btn btn-detail-card" data-id="${space.id}">
+          Lihat Detail
+          <i class="bi bi-arrow-right-short fs-6" aria-hidden="true"></i>
+        </button>
       </div>
-
-      <button type="button" class="btn btn-detail-card w-100" data-id="${space.id}">
-        <i class="bi bi-info-circle" aria-hidden="true"></i>
-        Lihat Detail
-      </button>
     </article>
   `;
 }
@@ -125,7 +160,7 @@ function createEmptyState() {
       <p class="empty-state-desc mb-3">
         Belum ada lokasi yang cocok dengan kata kunci atau kombinasi filter yang kamu pilih.
       </p>
-      <button type="button" id="empty-reset-btn" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">
+      <button type="button" id="empty-reset-btn" class="btn btn-empty-reset">
         <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset Pencarian & Filter
       </button>
     </div>
@@ -133,24 +168,54 @@ function createEmptyState() {
 }
 
 /**
+ * Memperbarui ringkasan jumlah lokasi dan indikator lingkaran progres di hero card.
+ * @param {number} matchedCount - Jumlah tempat belajar yang cocok.
+ * @param {number} totalCount - Total seluruh tempat belajar.
+ */
+function updateHeroSummary(matchedCount, totalCount) {
+  const totalSpacesElement = document.getElementById("total-spaces");
+  const countNumberElement = document.getElementById("hero-count-number");
+  const countTotalElement = document.getElementById("hero-count-total");
+  const progressArcElement = document.getElementById("hero-progress-arc");
+
+  if (totalSpacesElement) {
+    totalSpacesElement.textContent = `Menampilkan ${matchedCount} dari ${totalCount} tempat`;
+  }
+
+  if (countNumberElement) {
+    countNumberElement.textContent = String(matchedCount);
+  }
+
+  if (countTotalElement) {
+    countTotalElement.textContent = `/${totalCount}`;
+  }
+
+  if (progressArcElement && totalCount > 0) {
+    const ratio = matchedCount / totalCount;
+    const dashOffset = HERO_RING_CIRCUMFERENCE * (1 - ratio);
+    progressArcElement.style.strokeDasharray = `${HERO_RING_CIRCUMFERENCE}`;
+    progressArcElement.style.strokeDashoffset = `${dashOffset}`;
+  }
+}
+
+/**
  * Merender daftar tempat belajar ke dalam elemen #space-list,
- * memperbarui jumlah lokasi pada #total-spaces, serta menampilkan
+ * memperbarui ringkasan hero (#total-spaces), serta menampilkan
  * Empty State jika hasil kosong.
  * @param {Array<Object>} spaces - Array berisi data tempat belajar yang akan ditampilkan.
  */
 function renderSpaces(spaces) {
   const spaceListElement = document.getElementById("space-list");
-  const totalSpacesElement = document.getElementById("total-spaces");
 
-  if (!spaceListElement || !totalSpacesElement) {
+  if (!spaceListElement) {
     return;
   }
 
   // Bersihkan isi kontainer sebelum merender ulang
   spaceListElement.innerHTML = "";
 
-  // Perbarui informasi jumlah lokasi secara dinamis
-  totalSpacesElement.textContent = `Menampilkan ${spaces.length} dari ${studySpaces.length} tempat`;
+  // Perbarui ringkasan lokasi dan indikator lingkaran pada hero card
+  updateHeroSummary(spaces.length, studySpaces.length);
 
   // Tampilkan Empty State jika tidak ada tempat yang cocok
   if (spaces.length === 0) {
@@ -252,7 +317,7 @@ function resetFilters() {
 
 /**
  * Membuka modal detail tempat belajar berdasarkan ID dan mengisi seluruh
- * informasi lengkap tempat tersebut dalam Bahasa Indonesia.
+ * informasi lengkap dalam tile statistik bernuansa biru pastel.
  * @param {number|string} spaceId - ID unik tempat belajar.
  */
 function openSpaceDetail(spaceId) {
@@ -268,62 +333,88 @@ function openSpaceDetail(spaceId) {
 
   const typeClass = getTypeBadgeClass(space.type);
   const costText = formatCost(space.cost_idr);
-  const costClass = space.cost_idr === 0 ? "detail-status-yes" : "";
-  const noiseText = formatNoise(space.noise);
+  const costValueClass = space.cost_idr === 0 ? "modal-stat-value-accent" : "";
+  const noiseText = `Suasana ${formatNoise(space.noise)}`;
+
   const wifiText = space.wifi ? "Tersedia" : "Tidak Tersedia";
-  const wifiStatusClass = space.wifi ? "detail-status-yes" : "detail-status-no";
+  const wifiIconClass = space.wifi ? "" : "modal-stat-icon-muted";
+  const wifiValueClass = space.wifi ? "modal-stat-value-accent" : "modal-stat-value-muted";
+
   const outletText = space.power_outlet ? "Tersedia" : "Tidak Tersedia";
-  const outletStatusClass = space.power_outlet ? "detail-status-yes" : "detail-status-no";
+  const outletIconClass = space.power_outlet ? "" : "modal-stat-icon-muted";
+  const outletValueClass = space.power_outlet ? "modal-stat-value-accent" : "modal-stat-value-muted";
+
   const studyModeText = space.group_friendly
     ? "Cocok untuk Kerja Kelompok"
     : "Lebih Cocok Belajar Mandiri";
+  const studyModeIcon = space.group_friendly ? "bi-people-fill" : "bi-person-fill";
 
   modalTypeElement.className = `type-badge ${typeClass} mb-2`;
   modalTypeElement.textContent = space.type;
   modalNameElement.textContent = space.name;
 
   modalBodyElement.innerHTML = `
-    <div class="detail-info-list">
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-volume-down-fill" aria-hidden="true"></i>Suasana
-        </span>
-        <span class="detail-info-value">${noiseText}</span>
+    <div class="modal-stat-grid">
+      <div class="modal-stat-tile">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon" aria-hidden="true">
+            <i class="bi bi-volume-down-fill"></i>
+          </span>
+          <span class="modal-stat-label">Suasana</span>
+        </div>
+        <span class="modal-stat-value">${noiseText}</span>
       </div>
 
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-person-lines-fill" aria-hidden="true"></i>Kapasitas
-        </span>
-        <span class="detail-info-value">${space.capacity} orang</span>
+      <div class="modal-stat-tile">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon" aria-hidden="true">
+            <i class="bi bi-person-lines-fill"></i>
+          </span>
+          <span class="modal-stat-label">Kapasitas</span>
+        </div>
+        <span class="modal-stat-value">${space.capacity} orang</span>
       </div>
 
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-wifi" aria-hidden="true"></i>Wi-Fi
-        </span>
-        <span class="detail-info-value ${wifiStatusClass}">${wifiText}</span>
+      <div class="modal-stat-tile">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon ${wifiIconClass}" aria-hidden="true">
+            <i class="bi ${space.wifi ? "bi-wifi" : "bi-wifi-off"}"></i>
+          </span>
+          <span class="modal-stat-label">Wi-Fi</span>
+        </div>
+        <span class="modal-stat-value ${wifiValueClass}">${wifiText}</span>
       </div>
 
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-plug-fill" aria-hidden="true"></i>Stopkontak
-        </span>
-        <span class="detail-info-value ${outletStatusClass}">${outletText}</span>
+      <div class="modal-stat-tile">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon ${outletIconClass}" aria-hidden="true">
+            <i class="bi ${space.power_outlet ? "bi-plug-fill" : "bi-plug"}"></i>
+          </span>
+          <span class="modal-stat-label">Stopkontak</span>
+        </div>
+        <span class="modal-stat-value ${outletValueClass}">${outletText}</span>
       </div>
 
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-people-fill" aria-hidden="true"></i>Mode Belajar
-        </span>
-        <span class="detail-info-value">${studyModeText}</span>
+      <div class="modal-stat-tile modal-stat-tile-wide">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon" aria-hidden="true">
+            <i class="bi ${studyModeIcon}"></i>
+          </span>
+          <div>
+            <span class="modal-stat-label d-block">Mode Belajar</span>
+            <span class="modal-stat-value">${studyModeText}</span>
+          </div>
+        </div>
       </div>
 
-      <div class="detail-info-row">
-        <span class="detail-info-label">
-          <i class="bi bi-cash-coin" aria-hidden="true"></i>Biaya
-        </span>
-        <span class="detail-info-value ${costClass}">${costText}</span>
+      <div class="modal-stat-tile modal-stat-tile-wide modal-stat-tile-highlight">
+        <div class="modal-stat-head">
+          <span class="modal-stat-icon" aria-hidden="true">
+            <i class="bi bi-cash-coin"></i>
+          </span>
+          <span class="modal-stat-label">Estimasi Biaya</span>
+        </div>
+        <span class="modal-stat-value ${costValueClass}">${costText}</span>
       </div>
     </div>
   `;

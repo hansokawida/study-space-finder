@@ -1,20 +1,24 @@
 /* ==========================================================================
-   Study Space Finder — Mobile-First Stylesheet
+   Study Space Finder — Soft-Minimalist Mobile UI (Pastel-to-Vibrant Blue)
    ========================================================================== */
 
 :root {
-  --app-bg: #eef2f7;
-  --surface-bg: #f8fafc;
-  --card-bg: #ffffff;
-  --primary-accent: #2563eb;
-  --primary-soft: #eff6ff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-subtle: #e2e8f0;
-  --free-bg: #ecfdf5;
-  --free-text: #047857;
-  --paid-bg: #f1f5f9;
-  --paid-text: #1e293b;
+  --backdrop-bg: #eaecef;
+  --app-surface: #f6f7f9;
+  --card-surface: #ffffff;
+
+  --blue-pastel: #dceeff;
+  --blue-vibrant: #2b8cee;
+  --blue-vibrant-hover: #1e7ad8;
+  --blue-tint: #eef6ff;
+
+  --text-primary: #181a1c;
+  --text-secondary: #7a828a;
+  --text-muted: #9aa2aa;
+
+  --shadow-soft: 0 4px 20px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 10px 26px rgba(43, 140, 238, 0.09);
+  --shadow-device: 0 24px 60px rgba(15, 23, 42, 0.1);
 }
 
 * {
@@ -24,19 +28,19 @@
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--app-bg);
-  color: var(--text-main);
+  background-color: var(--backdrop-bg);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
 }
 
 /* Mobile-First App Container
-   Penuh 100% di layar HP, dan terpusat rapi (~480px) seperti aplikasi mobile di desktop */
+   Penuh 100% di layar HP, dan tampil seperti frame mobile terpusat (440px) di desktop */
 .app-shell {
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   min-height: 100vh;
   margin: 0 auto;
-  background-color: var(--surface-bg);
+  background-color: var(--app-surface);
   display: flex;
   flex-direction: column;
   overflow-x: clip;
@@ -44,73 +48,182 @@ body {
 
 @media (min-width: 576px) {
   body {
-    padding: 20px 12px;
+    padding: 24px 16px;
   }
 
   .app-shell {
-    min-height: calc(100vh - 40px);
-    border-radius: 24px;
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
-    border: 1px solid rgba(226, 232, 240, 0.9);
+    min-height: calc(100vh - 48px);
+    border-radius: 32px;
+    box-shadow: var(--shadow-device);
     overflow: clip;
   }
 }
 
-/* Sticky Top Header */
+/* ==========================================================================
+   Top App Header
+   ========================================================================== */
 .app-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  padding: 20px 18px 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  z-index: 20;
+  background-color: rgba(246, 247, 249, 0.9);
+  backdrop-filter: blur(12px);
+  padding: 22px 20px 14px;
+}
+
+.app-greeting {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
 }
 
 .app-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-main);
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.2;
 }
 
-.app-subtitle {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.4;
+/* Tombol Ikon Bulat Putih (Reset Filter) */
+.btn-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--card-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
-.section-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+.btn-icon-circle:hover,
+.btn-icon-circle:focus-visible {
+  background-color: var(--blue-tint);
+  color: var(--blue-vibrant);
+  transform: rotate(-18deg);
+  outline: none;
 }
 
-.total-badge {
-  background-color: var(--primary-soft);
-  color: var(--primary-accent);
-  font-weight: 600;
-  font-size: 0.78rem;
-  padding: 0.4rem 0.75rem;
+.btn-icon-circle:active {
+  transform: scale(0.95);
 }
 
-/* Main Content Area */
+/* ==========================================================================
+   Main Content & Hero Summary Card (Soft Pastel Blue #DCEEFF)
+   ========================================================================== */
 .app-content {
   flex: 1;
-  padding: 16px;
+  padding: 4px 20px 24px;
 }
 
-/* Panel Pencarian & Filter */
-.filter-panel {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 14px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+.hero-summary-card {
+  background-color: var(--blue-pastel);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-soft);
 }
 
+.hero-summary-text {
+  min-width: 0;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-vibrant);
+  margin-bottom: 4px;
+}
+
+.hero-count-label {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.hero-caption {
+  display: block;
+  font-size: 0.78rem;
+  color: #4b6584;
+  font-weight: 500;
+}
+
+/* Circular Progress / Count Badge */
+.hero-progress-ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-svg {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+
+.progress-track {
+  fill: none;
+  stroke: rgba(43, 140, 238, 0.16);
+  stroke-width: 5.5;
+}
+
+.progress-fill {
+  fill: none;
+  stroke: var(--blue-vibrant);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.progress-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 20px;
+  line-height: 1;
+}
+
+.progress-ring-value span {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.progress-ring-value small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-left: 1px;
+}
+
+/* ==========================================================================
+   Search & Filter Controls
+   ========================================================================== */
 .search-box {
   position: relative;
   display: flex;
@@ -119,41 +232,43 @@ body {
 
 .search-icon {
   position: absolute;
-  left: 14px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+  left: 16px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
   pointer-events: none;
 }
 
 .search-input {
-  min-height: 44px;
-  padding: 10px 40px 10px 40px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--surface-bg);
+  min-height: 48px;
+  padding: 12px 44px 12px 44px;
+  border-radius: 16px;
+  border: none;
+  background-color: var(--card-surface);
   font-size: 0.88rem;
-  color: var(--text-main);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .search-input:focus {
-  background-color: #ffffff;
-  border-color: var(--primary-accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background-color: var(--card-surface);
+  box-shadow: 0 0 0 3px rgba(43, 140, 238, 0.18), var(--shadow-soft);
 }
 
 .search-input::placeholder {
-  color: #94a3b8;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 .btn-clear-search {
   position: absolute;
-  right: 8px;
-  width: 32px;
-  height: 32px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
   border: none;
   background: transparent;
-  color: #94a3b8;
+  color: var(--text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -164,36 +279,39 @@ body {
 
 .btn-clear-search:hover,
 .btn-clear-search:focus-visible {
-  color: var(--text-main);
-  background-color: #e2e8f0;
+  color: var(--blue-vibrant);
+  background-color: var(--blue-tint);
 }
 
 .filter-label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 5px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  padding-left: 4px;
 }
 
 .filter-select {
-  min-height: 42px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--surface-bg);
+  min-height: 44px;
+  border-radius: 16px;
+  border: none;
+  background-color: var(--card-surface);
   font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text-main);
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-left: 14px;
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
+  transition: box-shadow 0.18s ease;
 }
 
 .filter-select:focus {
-  background-color: #ffffff;
-  border-color: var(--primary-accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background-color: var(--card-surface);
+  box-shadow: 0 0 0 3px rgba(43, 140, 238, 0.18), var(--shadow-soft);
 }
 
-/* Filter Chips (Toggle Checkbox) */
+/* Pill Toggle Chips */
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -216,318 +334,483 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 38px;
+  padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--surface-bg);
-  color: var(--text-muted);
-  font-size: 0.78rem;
+  border: none;
+  background-color: var(--card-surface);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
   font-weight: 600;
+  box-shadow: var(--shadow-soft);
   cursor: pointer;
   user-select: none;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 }
 
 .filter-chip:hover {
-  border-color: #cbd5e1;
-  color: var(--text-main);
+  background-color: var(--blue-tint);
+  color: var(--blue-vibrant);
 }
 
 .filter-chip-input:checked + .filter-chip {
-  background-color: var(--primary-soft);
-  border-color: var(--primary-accent);
-  color: var(--primary-accent);
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.14);
+  background-color: var(--blue-pastel);
+  color: var(--blue-vibrant);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(43, 140, 238, 0.14);
 }
 
 .filter-chip-input:focus-visible + .filter-chip {
-  outline: 2px solid var(--primary-accent);
+  outline: 2px solid var(--blue-vibrant);
   outline-offset: 2px;
 }
 
-/* Tombol Reset Filter */
-.btn-reset-filter {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background-color: var(--surface-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 6px 12px;
-  min-height: 36px;
-  transition: all 0.15s ease;
+/* Judul Seksi */
+.section-heading {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
-.btn-reset-filter:hover {
-  color: var(--text-main);
-  background-color: #e2e8f0;
-  border-color: #cbd5e1;
+.section-hint {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
-/* Kartu Tempat Belajar */
+/* ==========================================================================
+   Study Space Cards (Soft Minimalist White Cards)
+   ========================================================================== */
 .space-card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background-color: var(--card-surface);
+  border: none;
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .space-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+  box-shadow: var(--shadow-hover);
+}
+
+.space-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .space-name {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text-main);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
   line-height: 1.3;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
-/* Badge Kategori Tipe Tempat */
+/* Soft Pastel Category Pill Badges */
 .type-badge {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.3rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 11px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .type-perpustakaan {
-  background-color: #ede9fe;
-  color: #5b21b6;
+  background-color: #e6f0ff;
+  color: #2768c4;
 }
 
 .type-kafe {
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: #fef3df;
+  color: #a96310;
 }
 
 .type-ruang-terbuka {
-  background-color: #dcfce7;
-  color: #166534;
+  background-color: #e3f7ee;
+  color: #16794c;
 }
 
 .type-coworking {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+  background-color: var(--blue-pastel);
+  color: var(--blue-vibrant);
 }
 
 .type-ruang-kampus {
-  background-color: #fce7f3;
-  color: #9d174d;
+  background-color: #f0eaff;
+  color: #6241c4;
 }
 
-/* Badge Biaya */
-.cost-badge {
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0.32rem 0.7rem;
-  border-radius: 10px;
-  white-space: nowrap;
+/* Mini-Metric 2x2 Grid */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
 }
 
-.cost-free {
-  background-color: var(--free-bg);
-  color: var(--free-text);
-}
-
-.cost-paid {
-  background-color: var(--paid-bg);
-  color: var(--paid-text);
-}
-
-/* Meta Info (Suasana, Kapasitas, Mode Belajar) */
-.space-meta {
+.metric-tile {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border-subtle);
+  align-items: center;
+  gap: 10px;
+  background-color: var(--app-surface);
+  border-radius: 14px;
+  padding: 9px 10px;
+  min-width: 0;
 }
 
-.meta-item {
+.metric-tile-soft {
+  background-color: var(--blue-tint);
+}
+
+.metric-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--blue-pastel);
+  color: var(--blue-vibrant);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.metric-icon-muted {
+  background-color: #e9edf2;
+  color: var(--text-muted);
+}
+
+.metric-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.15;
+}
+
+.metric-value {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-value-muted {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Mode Belajar Pill Tag */
+.mode-tag-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.mode-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  background-color: var(--blue-tint);
+  color: var(--blue-vibrant);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
 }
 
-.meta-item i {
-  font-size: 0.92rem;
-  color: var(--primary-accent);
-}
-
-/* Status Fasilitas (Wi-Fi & Stopkontak) */
-.facility-list {
+/* Bottom Row: Bold Price + Pill Action Button */
+.space-card-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.facility-pill {
-  display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.76rem;
-  font-weight: 500;
-  padding: 0.28rem 0.65rem;
-  border-radius: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f2f5;
 }
 
-.facility-available {
-  background-color: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+.price-block {
+  display: flex;
+  flex-direction: column;
 }
 
-.facility-unavailable {
-  background-color: #f8fafc;
-  color: #94a3b8;
-  border: 1px solid #e2e8f0;
-}
-
-/* Tombol Lihat Detail pada Kartu */
-.btn-detail-card {
-  margin-top: 14px;
-  min-height: 40px;
-  border-radius: 12px;
-  background-color: var(--primary-soft);
-  color: var(--primary-accent);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-  font-size: 0.84rem;
+.price-caption {
+  font-size: 0.68rem;
   font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.1;
+}
+
+.price-value {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.price-value-free {
+  color: var(--blue-vibrant);
+}
+
+/* Tombol Lihat Detail (Vibrant Blue Pill) */
+.btn-detail-card {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--blue-vibrant);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: all 0.15s ease;
+  box-shadow: 0 6px 14px rgba(43, 140, 238, 0.24);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
 }
 
 .btn-detail-card:hover,
 .btn-detail-card:focus-visible {
-  background-color: var(--primary-accent);
+  background-color: var(--blue-vibrant-hover);
   color: #ffffff;
-  border-color: var(--primary-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(43, 140, 238, 0.3);
 }
 
-/* Modal Detail Tempat Belajar (Mobile-Friendly) */
+.btn-detail-card:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+.empty-state {
+  background-color: var(--card-surface);
+  border-radius: 24px;
+  padding: 36px 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.empty-state-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: var(--blue-pastel);
+  color: var(--blue-vibrant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+}
+
+.empty-state-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.empty-state-desc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.btn-empty-reset {
+  background-color: var(--blue-vibrant);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 6px 14px rgba(43, 140, 238, 0.24);
+  transition: background-color 0.18s ease;
+}
+
+.btn-empty-reset:hover,
+.btn-empty-reset:focus-visible {
+  background-color: var(--blue-vibrant-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Detail Modal (24px Rounded Clean Surfaces & Pastel Blue Stat Tiles)
+   ========================================================================== */
 .detail-modal-dialog {
-  width: calc(100% - 24px);
-  max-width: 440px;
+  width: calc(100% - 28px);
+  max-width: 412px;
   margin: 1rem auto;
 }
 
 .detail-modal-content {
   border: none;
-  border-radius: 20px;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+  border-radius: 24px;
+  background-color: var(--card-surface);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
 }
 
 .detail-modal-header {
-  padding: 20px 20px 8px;
+  padding: 22px 22px 10px;
+  background-color: var(--card-surface);
 }
 
 .detail-modal-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1.3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
-.detail-info-list {
-  display: flex;
-  flex-direction: column;
+.btn-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--app-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-modal-close:hover,
+.btn-modal-close:focus-visible {
+  background-color: var(--blue-pastel);
+  color: var(--blue-vibrant);
+}
+
+.detail-modal-body {
+  padding: 8px 22px 16px;
+  background-color: var(--card-surface);
+}
+
+.modal-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.detail-info-row {
+.modal-stat-tile {
+  background-color: var(--blue-tint);
+  border-radius: 18px;
+  padding: 14px;
   display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-stat-tile-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background-color: var(--surface-bg);
-  border: 1px solid var(--border-subtle);
+  gap: 12px;
 }
 
-.detail-info-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  font-weight: 500;
+.modal-stat-tile-highlight {
+  background-color: var(--blue-pastel);
 }
 
-.detail-info-label i {
-  color: var(--primary-accent);
-  font-size: 0.95rem;
-}
-
-.detail-info-value {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-main);
-  text-align: right;
-}
-
-.detail-status-yes {
-  color: #15803d;
-}
-
-.detail-status-no {
-  color: #64748b;
-}
-
-/* Empty State saat hasil pencarian/filter kosong */
-.empty-state {
-  background-color: var(--card-bg);
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  padding: 32px 20px;
-}
-
-.empty-state-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background-color: var(--primary-soft);
-  color: var(--primary-accent);
+.modal-stat-head {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.modal-stat-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--card-surface);
+  color: var(--blue-vibrant);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(43, 140, 238, 0.1);
 }
 
-.empty-state-title {
-  font-size: 1rem;
+.modal-stat-icon-muted {
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.modal-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-stat-value {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.modal-stat-value-accent {
+  color: var(--blue-vibrant);
+}
+
+.modal-stat-value-muted {
+  color: var(--text-secondary);
   font-weight: 700;
-  color: var(--text-main);
 }
 
-.empty-state-desc {
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+.detail-modal-footer {
+  padding: 6px 22px 22px;
+  background-color: var(--card-surface);
 }
 
-/* Footer */
+.btn-modal-dismiss {
+  min-height: 46px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--blue-vibrant);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(43, 140, 238, 0.26);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-modal-dismiss:hover,
+.btn-modal-dismiss:focus-visible {
+  background-color: var(--blue-vibrant-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
 .app-footer {
-  padding: 14px 16px 18px;
+  padding: 16px 20px 22px;
   color: var(--text-muted);
-  font-size: 0.78rem;
-  border-top: 1px solid var(--border-subtle);
-  background-color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 500;
 }
