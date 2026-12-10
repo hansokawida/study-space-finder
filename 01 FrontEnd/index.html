@@ -54,8 +54,91 @@
       </div>
     </header>
 
-    <!-- Konten Utama: Daftar Kartu Tempat Belajar -->
+    <!-- Konten Utama: Panel Pencarian, Filter & Daftar Tempat Belajar -->
     <main class="app-content">
+      <!-- Panel Pencarian & Filter (Mobile-First) -->
+      <section class="filter-panel mb-3" aria-label="Pencarian dan filter tempat belajar">
+        <!-- Input Pencarian dengan Tombol Hapus Cepat -->
+        <div class="search-box mb-3">
+          <i class="bi bi-search search-icon" aria-hidden="true"></i>
+          <label for="search-input" class="visually-hidden">Cari nama tempat belajar</label>
+          <input
+            type="text"
+            id="search-input"
+            class="form-control search-input"
+            placeholder="Cari nama tempat belajar..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="clear-search"
+            class="btn-clear-search"
+            aria-label="Hapus pencarian"
+            title="Hapus pencarian"
+          >
+            <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Dropdown Kategori & Suasana -->
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label for="filter-type" class="filter-label">Kategori</label>
+            <select id="filter-type" class="form-select filter-select">
+              <option value="">Semua Kategori</option>
+              <option value="Perpustakaan">Perpustakaan</option>
+              <option value="Kafe">Kafe</option>
+              <option value="Ruang terbuka">Ruang terbuka</option>
+              <option value="Coworking">Coworking</option>
+              <option value="Ruang kampus">Ruang kampus</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label for="filter-noise" class="filter-label">Suasana</label>
+            <select id="filter-noise" class="form-select filter-select">
+              <option value="">Semua Suasana</option>
+              <option value="tenang">Tenang</option>
+              <option value="sedang">Sedang</option>
+              <option value="ramai">Ramai</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Chip Filter Fasilitas & Biaya -->
+        <div class="filter-chips mb-3" role="group" aria-label="Filter cepat fasilitas dan biaya">
+          <div class="chip-wrapper">
+            <input type="checkbox" id="filter-wifi" class="filter-chip-input" />
+            <label for="filter-wifi" class="filter-chip">
+              <i class="bi bi-wifi" aria-hidden="true"></i>
+              <span>Wajib Wi-Fi</span>
+            </label>
+          </div>
+
+          <div class="chip-wrapper">
+            <input type="checkbox" id="filter-outlet" class="filter-chip-input" />
+            <label for="filter-outlet" class="filter-chip">
+              <i class="bi bi-plug-fill" aria-hidden="true"></i>
+              <span>Wajib Stopkontak</span>
+            </label>
+          </div>
+
+          <div class="chip-wrapper">
+            <input type="checkbox" id="filter-free" class="filter-chip-input" />
+            <label for="filter-free" class="filter-chip">
+              <i class="bi bi-tag-fill" aria-hidden="true"></i>
+              <span>Gratis</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tombol Reset Filter -->
+        <div class="d-flex justify-content-end">
+          <button type="button" id="reset-filters" class="btn btn-reset-filter">
+            <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset Filter
+          </button>
+        </div>
+      </section>
+
       <div id="space-list" class="d-flex flex-column gap-3" aria-live="polite"></div>
     </main>
 

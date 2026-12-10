@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Study Space Finder — Mobile-First Stylesheet (Phase 1: Fundamental)
+   Study Space Finder — Mobile-First Stylesheet
    ========================================================================== */
 
 :root {
@@ -99,6 +99,169 @@ body {
 .app-content {
   flex: 1;
   padding: 16px;
+}
+
+/* Panel Pencarian & Filter */
+.filter-panel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.search-input {
+  min-height: 44px;
+  padding: 10px 40px 10px 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-bg);
+  font-size: 0.88rem;
+  color: var(--text-main);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.search-input:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.search-input::placeholder {
+  color: #94a3b8;
+}
+
+.btn-clear-search {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-clear-search:hover,
+.btn-clear-search:focus-visible {
+  color: var(--text-main);
+  background-color: #e2e8f0;
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.filter-select {
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-bg);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.filter-select:focus {
+  background-color: #ffffff;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Filter Chips (Toggle Checkbox) */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-wrapper {
+  position: relative;
+}
+
+.filter-chip-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-bg);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.filter-chip:hover {
+  border-color: #cbd5e1;
+  color: var(--text-main);
+}
+
+.filter-chip-input:checked + .filter-chip {
+  background-color: var(--primary-soft);
+  border-color: var(--primary-accent);
+  color: var(--primary-accent);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.14);
+}
+
+.filter-chip-input:focus-visible + .filter-chip {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+/* Tombol Reset Filter */
+.btn-reset-filter {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 6px 12px;
+  min-height: 36px;
+  transition: all 0.15s ease;
+}
+
+.btn-reset-filter:hover {
+  color: var(--text-main);
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
 }
 
 /* Kartu Tempat Belajar */
