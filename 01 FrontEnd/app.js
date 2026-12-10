@@ -1,6 +1,7 @@
 /**
- * Study Space Finder — Logika Utama (Phase 1: Fundamental)
- * Bertanggung jawab merender daftar tempat belajar dari data.js ke halaman HTML.
+ * Study Space Finder — Logika Utama
+ * Bertanggung jawab merender daftar tempat belajar, pencarian real-time,
+ * filter multi-kriteria, dan tampilan empty state.
  */
 
 /**
@@ -106,9 +107,31 @@ function createSpaceCard(space) {
 }
 
 /**
- * Merender daftar tempat belajar ke dalam elemen #space-list
- * serta memperbarui badge jumlah lokasi pada #total-spaces.
- * @param {Array<Object>} spaces - Array berisi data tempat belajar.
+ * Menyusun markup HTML tampilan Empty State saat hasil pencarian/filter kosong.
+ * @returns {string} String HTML empty state.
+ */
+function createEmptyState() {
+  return `
+    <div class="empty-state text-center">
+      <div class="empty-state-icon mx-auto mb-3">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </div>
+      <h2 class="empty-state-title mb-1">Tempat belajar tidak ditemukan</h2>
+      <p class="empty-state-desc mb-3">
+        Belum ada lokasi yang cocok dengan kata kunci atau kombinasi filter yang kamu pilih.
+      </p>
+      <button type="button" id="empty-reset-btn" class="btn btn-primary btn-sm rounded-pill px-3 py-2 fw-semibold">
+        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reset Pencarian & Filter
+      </button>
+    </div>
+  `;
+}
+
+/**
+ * Merender daftar tempat belajar ke dalam elemen #space-list,
+ * memperbarui jumlah lokasi pada #total-spaces, serta menampilkan
+ * Empty State jika hasil kosong.
+ * @param {Array<Object>} spaces - Array berisi data tempat belajar yang akan ditampilkan.
  */
 function renderSpaces(spaces) {
   const spaceListElement = document.getElementById("space-list");
@@ -121,15 +144,146 @@ function renderSpaces(spaces) {
   // Bersihkan isi kontainer sebelum merender ulang
   spaceListElement.innerHTML = "";
 
-  // Perbarui informasi jumlah lokasi yang ditampilkan
-  totalSpacesElement.textContent = `Menampilkan ${spaces.length} tempat`;
+  // Perbarui informasi jumlah lokasi secara dinamis
+  totalSpacesElement.textContent = `Menampilkan ${spaces.length} dari ${studySpaces.length} tempat`;
+
+  // Tampilkan Empty State jika tidak ada tempat yang cocok
+  if (spaces.length === 0) {
+    spaceListElement.innerHTML = createEmptyState();
+    const emptyResetBtn = document.getElementById("empty-reset-btn");
+    if (emptyResetBtn) {
+      emptyResetBtn.addEventListener("click", resetFilters);
+    }
+    return;
+  }
 
   // Gabungkan seluruh kartu HTML dan masukkan ke DOM
   const cardsHtml = spaces.map((space) => createSpaceCard(space)).join("");
   spaceListElement.innerHTML = cardsHtml;
 }
 
-// Jalankan render pertama kali saat seluruh dokumen HTML selesai dimuat
+/**
+ * Menampilkan atau menyembunyikan tombol hapus cepat pada kolom pencarian.
+ */
+function updateClearSearchVisibility() {
+  const searchInput = document.getElementById("search-input");
+  const clearSearchBtn = document.getElementById("clear-search");
+
+  if (!searchInput || !clearSearchBtn) {
+    return;
+  }
+
+  const hasText = searchInput.value.length > 0;
+  clearSearchBtn.classList.toggle("d-none", !hasText);
+}
+
+/**
+ * Menyaring daftar studySpaces secara real-time berdasarkan input pencarian,
+ * dropdown kategori/suasana, serta checkbox fasilitas dan biaya.
+ */
+function applyFilters() {
+  const searchInput = document.getElementById("search-input");
+  const typeSelect = document.getElementById("filter-type");
+  const noiseSelect = document.getElementById("filter-noise");
+  const wifiCheckbox = document.getElementById("filter-wifi");
+  const outletCheckbox = document.getElementById("filter-outlet");
+  const freeCheckbox = document.getElementById("filter-free");
+
+  const keyword = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  const selectedType = typeSelect ? typeSelect.value : "";
+  const selectedNoise = noiseSelect ? noiseSelect.value : "";
+  const requireWifi = wifiCheckbox ? wifiCheckbox.checked : false;
+  const requireOutlet = outletCheckbox ? outletCheckbox.checked : false;
+  const onlyFree = freeCheckbox ? freeCheckbox.checked : false;
+
+  updateClearSearchVisibility();
+
+  const filteredSpaces = studySpaces.filter((space) => {
+    const matchesSearch =
+      keyword === "" || space.name.toLowerCase().includes(keyword);
+    const matchesType =
+      selectedType === "" || space.type === selectedType;
+    const matchesNoise =
+      selectedNoise === "" || space.noise === selectedNoise;
+    const matchesWifi = !requireWifi || space.wifi === true;
+    const matchesOutlet = !requireOutlet || space.power_outlet === true;
+    const matchesFree = !onlyFree || space.cost_idr === 0;
+
+    return (
+      matchesSearch &&
+      matchesType &&
+      matchesNoise &&
+      matchesWifi &&
+      matchesOutlet &&
+      matchesFree
+    );
+  });
+
+  renderSpaces(filteredSpaces);
+}
+
+/**
+ * Mengembalikan seluruh input pencarian dan filter ke kondisi awal,
+ * lalu menampilkan kembali seluruh 10 tempat belajar.
+ */
+function resetFilters() {
+  const searchInput = document.getElementById("search-input");
+  const typeSelect = document.getElementById("filter-type");
+  const noiseSelect = document.getElementById("filter-noise");
+  const wifiCheckbox = document.getElementById("filter-wifi");
+  const outletCheckbox = document.getElementById("filter-outlet");
+  const freeCheckbox = document.getElementById("filter-free");
+
+  if (searchInput) searchInput.value = "";
+  if (typeSelect) typeSelect.value = "";
+  if (noiseSelect) noiseSelect.value = "";
+  if (wifiCheckbox) wifiCheckbox.checked = false;
+  if (outletCheckbox) outletCheckbox.checked = false;
+  if (freeCheckbox) freeCheckbox.checked = false;
+
+  updateClearSearchVisibility();
+  renderSpaces(studySpaces);
+}
+
+/**
+ * Menghubungkan seluruh elemen kontrol pencarian dan filter dengan event listener.
+ */
+function setupEventListeners() {
+  const searchInput = document.getElementById("search-input");
+  const clearSearchBtn = document.getElementById("clear-search");
+  const typeSelect = document.getElementById("filter-type");
+  const noiseSelect = document.getElementById("filter-noise");
+  const wifiCheckbox = document.getElementById("filter-wifi");
+  const outletCheckbox = document.getElementById("filter-outlet");
+  const freeCheckbox = document.getElementById("filter-free");
+  const resetBtn = document.getElementById("reset-filters");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      applyFilters();
+    });
+  }
+
+  if (typeSelect) typeSelect.addEventListener("change", applyFilters);
+  if (noiseSelect) noiseSelect.addEventListener("change", applyFilters);
+  if (wifiCheckbox) wifiCheckbox.addEventListener("change", applyFilters);
+  if (outletCheckbox) outletCheckbox.addEventListener("change", applyFilters);
+  if (freeCheckbox) freeCheckbox.addEventListener("change", applyFilters);
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetFilters);
+  }
+}
+
+// Inisialisasi aplikasi saat seluruh dokumen HTML selesai dimuat
 document.addEventListener("DOMContentLoaded", () => {
+  setupEventListeners();
+  updateClearSearchVisibility();
   renderSpaces(studySpaces);
 });

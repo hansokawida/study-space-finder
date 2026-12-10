@@ -394,6 +394,38 @@ body {
   border: 1px solid #e2e8f0;
 }
 
+/* Empty State saat hasil pencarian/filter kosong */
+.empty-state {
+  background-color: var(--card-bg);
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 32px 20px;
+}
+
+.empty-state-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--primary-soft);
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+}
+
+.empty-state-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.empty-state-desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
 /* Footer */
 .app-footer {
   padding: 14px 16px 18px;
