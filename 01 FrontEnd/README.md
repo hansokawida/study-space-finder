@@ -1,22 +1,27 @@
-# Study Space Finder — Front-End (Sesi 1: Fundamental)
+# Study Space Finder — Front-End (Mobile-First)
 
-Aplikasi web *mobile-first* sederhana untuk membantu mahasiswa menemukan tempat belajar yang nyaman sesuai kebutuhan (suasana, kapasitas, biaya, dan ketersediaan fasilitas).
+Aplikasi web *mobile-first* untuk membantu mahasiswa menemukan tempat belajar yang nyaman berdasarkan nama lokasi, kategori tempat, tingkat kebisingan, ketersediaan Wi-Fi, stopkontak, serta biaya masuk.
 
-Pada **Sesi 1 (Fundamental)** ini, aplikasi fokus pada fondasi tampilan *mobile-first* dan rendering dinamis seluruh daftar tempat belajar tanpa *build tools* maupun *backend*.
+Aplikasi dibangun menggunakan **HTML5, Bootstrap 5.3 (CDN), CSS kustom, dan Vanilla JavaScript** tanpa *build tools* maupun *backend*, sehingga dapat langsung dijalankan melalui protokol `file://` di browser.
 
 ---
 
-## Fitur Sesi 1 (Fundamental)
+## Fitur Utama
 
-- **Tampilan Mobile-First:** Kontainer aplikasi dirancang dengan lebar maksimal `480px` yang terpusat rapi saat dibuka di desktop dan menyesuaikan penuh (`100%`) di layar ponsel.
-- **Header Aplikasi & Penghitung Lokasi:** Menampilkan judul **Study Space Finder**, subjudul singkat, serta *badge* jumlah lokasi yang sedang ditampilkan (`#total-spaces`).
-- **Daftar Kartu Tempat Belajar Dinamis:** Menampilkan 10 data tempat belajar secara vertikal dalam bentuk kartu Bootstrap yang memuat:
-  - Nama tempat & kategori tipe (*Perpustakaan*, *Kafe*, *Ruang terbuka*, *Coworking*, *Ruang kampus*).
-  - Biaya masuk (*Gratis* atau format Rupiah Indonesia seperti `Rp 25.000`).
-  - Tingkat suasana (*Suasana Tenang*, *Suasana Sedang*, *Suasana Ramai*).
-  - Kapasitas maksimal orang & mode belajar (*Bisa Kelompok* / *Belajar Mandiri*).
-  - Status fasilitas (*Wi-Fi Tersedia* / *Tanpa Wi-Fi* dan *Ada Stopkontak* / *Tanpa Stopkontak*).
-- **Zero-Build & Tanpa CORS Error:** Langsung berjalan menggunakan protokol `file://` cukup dengan membuka file `index.html`.
+### 1. Fundamental (Sesi 1)
+- **Tampilan Mobile-First:** Kontainer aplikasi `.app-shell` menyesuaikan penuh (`100%`) pada layar ponsel (`360px`–`480px`) dan tampil terpusat rapi selebar `480px` dengan bayangan halus saat dibuka di layar desktop.
+- **Sticky Header & Penghitung Dinamis:** Menampilkan judul **Study Space Finder**, subjudul, serta badge jumlah hasil pencarian secara dinamis (*"Menampilkan X dari 10 tempat"*).
+- **Daftar Kartu Tempat Belajar:** Menampilkan 10 lokasi belajar secara vertikal lengkap dengan badge kategori, biaya (*Gratis* atau format Rupiah Indonesia), suasana, kapasitas maksimal, mode belajar, dan indikator fasilitas.
+
+### 2. Extended (Sesi 2)
+- **Pencarian Real-Time (`#search-input`):** Menyaring daftar berdasarkan nama tempat secara *case-insensitive* saat pengguna mengetik, dilengkapi tombol hapus cepat (`#clear-search`).
+- **Filter Multi-Kriteria:**
+  - **Kategori (`#filter-type`):** *Semua Kategori*, `Perpustakaan`, `Kafe`, `Ruang terbuka`, `Coworking`, dan `Ruang kampus`.
+  - **Suasana (`#filter-noise`):** *Semua Suasana*, *Tenang*, *Sedang*, dan *Ramai*.
+  - **Filter Cepat (Chips):** *Wajib Wi-Fi* (`#filter-wifi`), *Wajib Stopkontak* (`#filter-outlet`), dan *Gratis* (`#filter-free`).
+  - **Reset Filter (`#reset-filters`):** Mengembalikan seluruh input pencarian dan filter ke kondisi awal dalam satu klik.
+- **Empty State Informatif:** Ketika kombinasi pencarian atau filter menghasilkan `0` tempat, aplikasi menampilkan pesan ramah berbahasa Indonesia beserta tombol **"Reset Pencarian & Filter"**.
+- **Modal Detail Tempat (`#spaceDetailModal`):** Menekan tombol **"Lihat Detail"** pada kartu mana pun membuka Bootstrap Modal *mobile-friendly* yang menampilkan informasi lengkap lokasi (nama, kategori, suasana, kapasitas orang, status Wi-Fi, status stopkontak, mode belajar, dan biaya) dengan tombol **"Tutup"**.
 
 ---
 
@@ -24,19 +29,23 @@ Pada **Sesi 1 (Fundamental)** ini, aplikasi fokus pada fondasi tampilan *mobile-
 
 | File | Deskripsi |
 | :--- | :--- |
-| `index.html` | Kerangka utama HTML5 semantik yang memuat Bootstrap 5.3, Bootstrap Icons, Google Fonts, `style.css`, `data.js`, dan `app.js`. |
-| `style.css` | Pengaturan gaya *mobile-first* (`.app-shell`), *sticky header*, warna *badge* kategori, kartu tempat belajar, dan status fasilitas. |
+| `index.html` | Struktur HTML5 semantik memuat Bootstrap 5.3 CSS & JS Bundle, Bootstrap Icons, Google Fonts, panel pencarian/filter, wadah `#space-list`, dan modal `#spaceDetailModal`. |
+| `style.css` | Pengaturan gaya *mobile-first*, responsivitas layar `375px`–`480px` & desktop centering, styling filter chips, empty state, dan modal detail. |
 | `data.js` | Modul dataset statis yang mendefinisikan konstanta array `studySpaces` berisi 10 objek tempat belajar dari `03_dataset.json`. |
-| `app.js` | Logika Vanilla JavaScript modular (`formatCost`, `formatNoise`, `getTypeBadgeClass`, `createSpaceCard`, `renderSpaces`) untuk merender kartu ke DOM. |
+| `app.js` | Logika Vanilla JavaScript modular (`formatCost`, `formatNoise`, `getTypeBadgeClass`, `createSpaceCard`, `createEmptyState`, `renderSpaces`, `applyFilters`, `resetFilters`, `openSpaceDetail`, `setupEventListeners`). |
 | `03_dataset.json` | File dataset JSON mentah sebagai referensi data proyek. |
 
 ---
 
-## Cara Menjalankan Aplikasi
+## Cara Menjalankan & Menguji Aplikasi
 
 Tidak diperlukan instalasi `npm`, *bundler*, atau server lokal:
 
 1. Buka folder `01 FrontEnd/` di File Explorer.
 2. Klik dua kali file **`index.html`** (atau klik kanan -> *Open with* -> Chrome / Edge / Firefox).
-3. Aplikasi akan langsung menampilkan 10 kartu tempat belajar beserta informasi lengkapnya.
-4. *(Opsional)* Untuk menguji tampilan ponsel di desktop, buka **DevTools** (`F12`) lalu aktifkan **Toggle Device Toolbar** (`Ctrl + Shift + M`).
+3. Coba seluruh fitur interaktif secara langsung:
+   - Ketik nama tempat pada kolom **"Cari nama tempat belajar..."** (misal: `coffee` atau `hub`).
+   - Kombinasikan dropdown **Kategori**, **Suasana**, dan chip **Wajib Wi-Fi** / **Wajib Stopkontak** / **Gratis**.
+   - Masukkan kata kunci acak untuk menguji tampilan **Empty State** dan tombol **"Reset Pencarian & Filter"**.
+   - Klik **"Lihat Detail"** pada kartu untuk membuka modal informasi lengkap lalu tutup dengan tombol **"Tutup"**.
+4. Untuk menguji responsivitas layar HP (`375px`–`480px`) di desktop, tekan `F12` lalu aktifkan **Toggle Device Toolbar** (`Ctrl + Shift + M`).
