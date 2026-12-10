@@ -49,3 +49,12 @@ Tidak diperlukan instalasi `npm`, *bundler*, atau server lokal:
    - Masukkan kata kunci acak untuk menguji tampilan **Empty State** dan tombol **"Reset Pencarian & Filter"**.
    - Klik **"Lihat Detail"** pada kartu untuk membuka modal informasi lengkap lalu tutup dengan tombol **"Tutup"**.
 4. Untuk menguji responsivitas layar HP (`375px`–`480px`) di desktop, tekan `F12` lalu aktifkan **Toggle Device Toolbar** (`Ctrl + Shift + M`).
+
+---
+
+## Peran Penggunaan AI
+
+Dalam pengerjaan proyek ini, AI hanya digunakan pada tahap eksplorasi visual antarmuka, yaitu:
+- **Inspirasi gaya desain tampilan (*UI Style*):** Meminta referensi konsep desain aplikasi *mobile-first* yang bersih dan minimalis untuk tampilan kartu, *hero card*, serta modal detail.
+- **Pemilihan palet warna (*Color Palette*):** Meminta rekomendasi kombinasi warna bernuansa biru pastel (`#DCEEFF`), biru cerah (`#2B8CEE`), dan warna permukaan netral (`#F6F7F9`, `#FFFFFF`, `#181A1C`) agar kontras dan nyaman dilihat.
+
