@@ -394,6 +394,101 @@ body {
   border: 1px solid #e2e8f0;
 }
 
+/* Tombol Lihat Detail pada Kartu */
+.btn-detail-card {
+  margin-top: 14px;
+  min-height: 40px;
+  border-radius: 12px;
+  background-color: var(--primary-soft);
+  color: var(--primary-accent);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-detail-card:hover,
+.btn-detail-card:focus-visible {
+  background-color: var(--primary-accent);
+  color: #ffffff;
+  border-color: var(--primary-accent);
+}
+
+/* Modal Detail Tempat Belajar (Mobile-Friendly) */
+.detail-modal-dialog {
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 12px;
+}
+
+.detail-modal-content {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+}
+
+.detail-modal-header {
+  padding: 20px 20px 8px;
+}
+
+.detail-modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.detail-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.detail-info-label i {
+  color: var(--primary-accent);
+  font-size: 0.95rem;
+}
+
+.detail-info-value {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: right;
+}
+
+.detail-status-yes {
+  color: #15803d;
+}
+
+.detail-status-no {
+  color: #64748b;
+}
+
 /* Empty State saat hasil pencarian/filter kosong */
 .empty-state {
   background-color: var(--card-bg);

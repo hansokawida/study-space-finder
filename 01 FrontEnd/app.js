@@ -1,7 +1,7 @@
 /**
  * Study Space Finder — Logika Utama
  * Bertanggung jawab merender daftar tempat belajar, pencarian real-time,
- * filter multi-kriteria, dan tampilan empty state.
+ * filter multi-kriteria, tampilan empty state, dan modal detail tempat.
  */
 
 /**
@@ -102,6 +102,11 @@ function createSpaceCard(space) {
           ${outletText}
         </span>
       </div>
+
+      <button type="button" class="btn btn-detail-card w-100" data-id="${space.id}">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Lihat Detail
+      </button>
     </article>
   `;
 }
@@ -246,7 +251,91 @@ function resetFilters() {
 }
 
 /**
- * Menghubungkan seluruh elemen kontrol pencarian dan filter dengan event listener.
+ * Membuka modal detail tempat belajar berdasarkan ID dan mengisi seluruh
+ * informasi lengkap tempat tersebut dalam Bahasa Indonesia.
+ * @param {number|string} spaceId - ID unik tempat belajar.
+ */
+function openSpaceDetail(spaceId) {
+  const space = studySpaces.find((item) => item.id === Number(spaceId));
+  const modalElement = document.getElementById("spaceDetailModal");
+  const modalTypeElement = document.getElementById("modal-space-type");
+  const modalNameElement = document.getElementById("modal-space-name");
+  const modalBodyElement = document.getElementById("modal-space-body");
+
+  if (!space || !modalElement || !modalTypeElement || !modalNameElement || !modalBodyElement) {
+    return;
+  }
+
+  const typeClass = getTypeBadgeClass(space.type);
+  const costText = formatCost(space.cost_idr);
+  const costClass = space.cost_idr === 0 ? "detail-status-yes" : "";
+  const noiseText = formatNoise(space.noise);
+  const wifiText = space.wifi ? "Tersedia" : "Tidak Tersedia";
+  const wifiStatusClass = space.wifi ? "detail-status-yes" : "detail-status-no";
+  const outletText = space.power_outlet ? "Tersedia" : "Tidak Tersedia";
+  const outletStatusClass = space.power_outlet ? "detail-status-yes" : "detail-status-no";
+  const studyModeText = space.group_friendly
+    ? "Cocok untuk Kerja Kelompok"
+    : "Lebih Cocok Belajar Mandiri";
+
+  modalTypeElement.className = `type-badge ${typeClass} mb-2`;
+  modalTypeElement.textContent = space.type;
+  modalNameElement.textContent = space.name;
+
+  modalBodyElement.innerHTML = `
+    <div class="detail-info-list">
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-volume-down-fill" aria-hidden="true"></i>Suasana
+        </span>
+        <span class="detail-info-value">${noiseText}</span>
+      </div>
+
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-person-lines-fill" aria-hidden="true"></i>Kapasitas
+        </span>
+        <span class="detail-info-value">${space.capacity} orang</span>
+      </div>
+
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-wifi" aria-hidden="true"></i>Wi-Fi
+        </span>
+        <span class="detail-info-value ${wifiStatusClass}">${wifiText}</span>
+      </div>
+
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-plug-fill" aria-hidden="true"></i>Stopkontak
+        </span>
+        <span class="detail-info-value ${outletStatusClass}">${outletText}</span>
+      </div>
+
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-people-fill" aria-hidden="true"></i>Mode Belajar
+        </span>
+        <span class="detail-info-value">${studyModeText}</span>
+      </div>
+
+      <div class="detail-info-row">
+        <span class="detail-info-label">
+          <i class="bi bi-cash-coin" aria-hidden="true"></i>Biaya
+        </span>
+        <span class="detail-info-value ${costClass}">${costText}</span>
+      </div>
+    </div>
+  `;
+
+  if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+    const modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+    modalInstance.show();
+  }
+}
+
+/**
+ * Menghubungkan seluruh elemen kontrol pencarian, filter, dan tombol detail dengan event listener.
  */
 function setupEventListeners() {
   const searchInput = document.getElementById("search-input");
@@ -257,6 +346,7 @@ function setupEventListeners() {
   const outletCheckbox = document.getElementById("filter-outlet");
   const freeCheckbox = document.getElementById("filter-free");
   const resetBtn = document.getElementById("reset-filters");
+  const spaceListElement = document.getElementById("space-list");
 
   if (searchInput) {
     searchInput.addEventListener("input", applyFilters);
@@ -278,6 +368,16 @@ function setupEventListeners() {
 
   if (resetBtn) {
     resetBtn.addEventListener("click", resetFilters);
+  }
+
+  // Event delegation untuk tombol "Lihat Detail" pada setiap kartu
+  if (spaceListElement) {
+    spaceListElement.addEventListener("click", (event) => {
+      const detailButton = event.target.closest(".btn-detail-card");
+      if (detailButton) {
+        openSpaceDetail(detailButton.dataset.id);
+      }
+    });
   }
 }
 

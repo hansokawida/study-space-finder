@@ -148,6 +148,51 @@
     </footer>
   </div>
 
+  <!-- Modal Detail Tempat Belajar (Bootstrap 5) -->
+  <div
+    class="modal fade"
+    id="spaceDetailModal"
+    tabindex="-1"
+    aria-labelledby="modal-space-name"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable detail-modal-dialog">
+      <div class="modal-content detail-modal-content">
+        <div class="modal-header detail-modal-header align-items-start border-0 pb-2">
+          <div>
+            <span id="modal-space-type" class="type-badge mb-2"></span>
+            <h2 id="modal-space-name" class="modal-title detail-modal-title mb-0"></h2>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Tutup"
+          ></button>
+        </div>
+
+        <div id="modal-space-body" class="modal-body pt-2"></div>
+
+        <div class="modal-footer border-0 pt-1">
+          <button
+            type="button"
+            class="btn btn-primary w-100 rounded-pill py-2 fw-semibold"
+            data-bs-dismiss="modal"
+          >
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
   <!-- Modul Data & Logika Aplikasi (Vanilla JS) -->
   <script src="data.js"></script>
   <script src="app.js"></script>
