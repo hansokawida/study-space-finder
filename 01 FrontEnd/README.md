@@ -1,4 +1,4 @@
-# Study Space Finder — Front-End (Mobile-First)
+# Study Space Finder - Front-End (Mobile-First)
 
 Aplikasi web *mobile-first* untuk membantu mahasiswa menemukan tempat belajar yang nyaman berdasarkan nama lokasi, kategori tempat, tingkat kebisingan, ketersediaan Wi-Fi, stopkontak, serta biaya masuk.
 
